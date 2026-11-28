@@ -1,0 +1,42 @@
+{
+  "config_version": "veremi_contextual_v2",
+  "selection_method": "validation_grid_search_fpr_le_0.015",
+  "selection_split": "Validation",
+  "frozen_for_test": true,
+  "baseline": {
+    "config_version": "veremi_baseline_v1",
+    "min_x": 200000.0,
+    "max_x": 230000.0,
+    "min_y": 440000.0,
+    "max_y": 465000.0,
+    "min_speed_mps": 0.0,
+    "max_speed_mps": 70.0,
+    "min_accel_mps2": -10.0,
+    "max_accel_mps2": 10.0,
+    "min_heading_deg": 0.0,
+    "max_heading_deg": 360.0,
+    "max_delay_s": 2.0
+  },
+  "contextual": {
+    "max_implied_speed": 60.0,
+    "max_speed_error": 1.2,
+    "max_acceleration_error": 1.0,
+    "max_heading_error": 35.0,
+    "max_displacement_error": null,
+    "max_window_speed_error": null,
+    "max_comm_range_m": 330.0,
+    "flag_ratio": 1.0,
+    "reject_non_increasing_dt": true
+  },
+  "validation_metrics": {
+    "TP": 11192,
+    "FP": 665,
+    "TN": 92098,
+    "FN": 3907,
+    "accuracy": 0.9576,
+    "precision": 0.9439,
+    "recall": 0.7412,
+    "F1": 0.8304,
+    "false_positive_rate": 0.0072
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "total_records": 599622,
+  "ordinary_records": 597894,
+  "invalid_records": 0,
+  "suspicious_zero_dt": 0,
+  "suspicious_negative_dt": 0,
+  "large_time_gaps": 1728,
+  "insufficient_context": 35706,
+  "pseudonym_changes": 0,
+  "receiver_changes": 6657,
+  "duplicate_transmissions": 554521,
+  "missing_values": {}
+}

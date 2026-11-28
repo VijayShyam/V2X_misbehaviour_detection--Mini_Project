@@ -1,0 +1,11 @@
+{
+  "dataset": "VeReMi NextGen InTAS_highway_2",
+  "evaluation_unit": "receiver-log observations, with a separate deduplicated transmission analysis",
+  "official_splits": ["Train", "Validation", "Test"],
+  "threshold_config": "configs/thresholds.veremi_nextgen.json",
+  "raw_data_tracked_by_git": false,
+  "runtime": {
+    "python": "3.14.9",
+    "dependencies": []
+  }
+}

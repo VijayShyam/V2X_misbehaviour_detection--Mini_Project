@@ -1,0 +1,12 @@
+{
+  "files": 6660,
+  "records_encountered": 599622,
+  "valid_records": 599622,
+  "malformed_records": 0,
+  "missing_field_records": 0,
+  "unparseable_timestamp_records": 0,
+  "unmatched_records": 0,
+  "duplicate_candidates": 329016,
+  "errors": [],
+  "quarantine_count": 0
+}

@@ -1,0 +1,13 @@
+{
+  "message_id": "message.id",
+  "sender_id": "sender.id",
+  "receiver_id": "receiver.id",
+  "pseudonym": "sender.pseudonym",
+  "timestamp": "message.timestamp",
+  "x": "message.position.x",
+  "y": "message.position.y",
+  "speed": "message.speed",
+  "acceleration": "message.acceleration",
+  "heading": "message.heading",
+  "ground_truth": "labels.is_malicious"
+}

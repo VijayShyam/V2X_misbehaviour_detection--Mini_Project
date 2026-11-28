@@ -1,0 +1,4 @@
+configuration,TP,FP,TN,FN
+A_baseline,568,0,227900,37086
+B_contextual,27316,1224,226676,10338
+C_combined,27339,1224,226676,10315

@@ -1,0 +1,182 @@
+{
+  "dataset": "VeReMi NextGen",
+  "subset": "InTAS_highway_2",
+  "version": "19665762 (Zenodo)",
+  "source": "https://zenodo.org/records/19665762",
+  "docs": "https://veremi-dataset.github.io/veremi-nextgen/",
+  "repo": "https://github.com/VeReMi-dataset/VeReMi-NextGen",
+  "status": "verified",
+  "official_join_key": [
+    "sender_id",
+    "messageID"
+  ],
+  "timestamp_unit": "nanoseconds",
+  "coordinate_system": "cartesian_utm_meters",
+  "entries": [
+    {
+      "path": "InTAS_highway_2/Test/InTAS_highway_2.zip",
+      "size_bytes": 8392665,
+      "sha256": "2ec40baf1028a54b0c9545d4333486e89e5ccbedb1951dba1f20af984fffac30",
+      "duplicate_of": null,
+      "json_members": 476
+    },
+    {
+      "path": "InTAS_highway_2/Train/InTAS_highway_2.zip",
+      "size_bytes": 7546350,
+      "sha256": "bb69e41707b8aad02a695becd6ab94de7bdf6dc69e493fa09e475d55dd57daa0",
+      "duplicate_of": null,
+      "json_members": 482
+    },
+    {
+      "path": "InTAS_highway_2/Validation/InTAS_highway_2.zip",
+      "size_bytes": 3394905,
+      "sha256": "b90a8811c48062e56af4377eda5243edc85fedae0cfd85f86f6bcd3b181b3554",
+      "duplicate_of": null,
+      "json_members": 152
+    },
+    {
+      "path": "InTAS_highway_2_constantPositionOffset/Test/InTAS_highway_2_constantPositionOffset.zip",
+      "size_bytes": 9193163,
+      "sha256": "7654a28341e86230b73f15173953aac8f74f3091efb5cc684ca71f565720f9be",
+      "duplicate_of": null,
+      "json_members": 476
+    },
+    {
+      "path": "InTAS_highway_2_constantPositionOffset/Train/InTAS_highway_2_constantPositionOffset.zip",
+      "size_bytes": 8051438,
+      "sha256": "ecde7b302b92894e75ce31923591206be8e29dd55ba890a47a0184a0f26634aa",
+      "duplicate_of": null,
+      "json_members": 482
+    },
+    {
+      "path": "InTAS_highway_2_constantPositionOffset/Validation/InTAS_highway_2_constantPositionOffset.zip",
+      "size_bytes": 3625989,
+      "sha256": "86a4848978849cc422af70ba72967f2cf2756e955732603535091f4a79cbca77",
+      "duplicate_of": null,
+      "json_members": 152
+    },
+    {
+      "path": "InTAS_highway_2_constantSpeedOffset/Test/InTAS_highway_2_constantSpeedOffset.zip",
+      "size_bytes": 9189169,
+      "sha256": "20d382598f20dadd14dc761a454add58c31eea653120e7777c109bd0eb95c097",
+      "duplicate_of": null,
+      "json_members": 476
+    },
+    {
+      "path": "InTAS_highway_2_constantSpeedOffset/Train/InTAS_highway_2_constantSpeedOffset.zip",
+      "size_bytes": 8043616,
+      "sha256": "f53d8e8009b77c6d7151affffefc255e8231a4305c519b13074007e7b9583f58",
+      "duplicate_of": null,
+      "json_members": 482
+    },
+    {
+      "path": "InTAS_highway_2_constantSpeedOffset/Validation/InTAS_highway_2_constantSpeedOffset.zip",
+      "size_bytes": 3624500,
+      "sha256": "8838f45cee0d2ac1a49c9493e5451a829739a86d11de6dd2ee1101d731a9772d",
+      "duplicate_of": null,
+      "json_members": 152
+    },
+    {
+      "path": "InTAS_highway_2_feignedBraking/Test/InTAS_highway_2_feignedBraking.zip",
+      "size_bytes": 9177735,
+      "sha256": "5693baccd3de935e52e1f70b21d8cafdb92205ed62bf413769008def4652a2bf",
+      "duplicate_of": null,
+      "json_members": 476
+    },
+    {
+      "path": "InTAS_highway_2_feignedBraking/Train/InTAS_highway_2_feignedBraking.zip",
+      "size_bytes": 8035185,
+      "sha256": "e0a37e7af19c96040e932f0c7d30c2c7ee2f3e58805ca29dc40721062bd63640",
+      "duplicate_of": null,
+      "json_members": 482
+    },
+    {
+      "path": "InTAS_highway_2_feignedBraking/Validation/InTAS_highway_2_feignedBraking.zip",
+      "size_bytes": 3620546,
+      "sha256": "dbe7565965259f6004eb35b5509d530c6e79ed93b246f7191d489902e2a0f268",
+      "duplicate_of": null,
+      "json_members": 152
+    },
+    {
+      "path": "InTAS_highway_2_feignedBraking (1)/Test/InTAS_highway_2_feignedBraking.zip",
+      "size_bytes": 9177735,
+      "sha256": "5693baccd3de935e52e1f70b21d8cafdb92205ed62bf413769008def4652a2bf",
+      "duplicate_of": "InTAS_highway_2_feignedBraking/Test/InTAS_highway_2_feignedBraking.zip",
+      "json_members": 476
+    },
+    {
+      "path": "InTAS_highway_2_feignedBraking (1)/Train/InTAS_highway_2_feignedBraking.zip",
+      "size_bytes": 8035185,
+      "sha256": "e0a37e7af19c96040e932f0c7d30c2c7ee2f3e58805ca29dc40721062bd63640",
+      "duplicate_of": "InTAS_highway_2_feignedBraking/Train/InTAS_highway_2_feignedBraking.zip",
+      "json_members": 482
+    },
+    {
+      "path": "InTAS_highway_2_feignedBraking (1)/Validation/InTAS_highway_2_feignedBraking.zip",
+      "size_bytes": 3620546,
+      "sha256": "dbe7565965259f6004eb35b5509d530c6e79ed93b246f7191d489902e2a0f268",
+      "duplicate_of": "InTAS_highway_2_feignedBraking/Validation/InTAS_highway_2_feignedBraking.zip",
+      "json_members": 152
+    },
+    {
+      "path": "InTAS_highway_2_randomPositionOffset/Test/InTAS_highway_2_randomPositionOffset.zip",
+      "size_bytes": 9201979,
+      "sha256": "95d864506fb54f02fa6ccec2f11dce1ef1ad7d81f00ad23524a099d797ab30c2",
+      "duplicate_of": null,
+      "json_members": 476
+    },
+    {
+      "path": "InTAS_highway_2_randomPositionOffset/Train/InTAS_highway_2_randomPositionOffset.zip",
+      "size_bytes": 8059978,
+      "sha256": "20d3fb74cff208f2f78f6cd689a8aec885c869103caa3f963e929cb10edf9561",
+      "duplicate_of": null,
+      "json_members": 482
+    },
+    {
+      "path": "InTAS_highway_2_randomPositionOffset/Validation/InTAS_highway_2_randomPositionOffset.zip",
+      "size_bytes": 3630532,
+      "sha256": "3901a15382d7e5b9efdc34bf499a43169804e72091d0e872abde5abc98b6a05c",
+      "duplicate_of": null,
+      "json_members": 152
+    },
+    {
+      "path": "InTAS_highway_2_reversedHeading/Test/InTAS_highway_2_reversedHeading.zip",
+      "size_bytes": 9182828,
+      "sha256": "6ba17baf408793555662aaf8da3de41088fab8bcc3edb2fbe3a994fe978df1de",
+      "duplicate_of": null,
+      "json_members": 476
+    },
+    {
+      "path": "InTAS_highway_2_reversedHeading/Train/InTAS_highway_2_reversedHeading.zip",
+      "size_bytes": 8039567,
+      "sha256": "627c999930a16c25e8637501742466c6289083a47e33d8f071366e26394ecf1a",
+      "duplicate_of": null,
+      "json_members": 482
+    },
+    {
+      "path": "InTAS_highway_2_reversedHeading/Validation/InTAS_highway_2_reversedHeading.zip",
+      "size_bytes": 3621472,
+      "sha256": "7a22232bebc2ec167bcd27552f02929c6ffa2534e0b33887c9305b8b87fbabfe",
+      "duplicate_of": null,
+      "json_members": 152
+    },
+    {
+      "path": "InTAS_highway_2_Test_ground_truth.json",
+      "size_bytes": 9838094,
+      "sha256": "445e862942c3ecf4a9957f68a61518524c95d6cae78bfaee0f9846e95306c67b",
+      "duplicate_of": null
+    },
+    {
+      "path": "InTAS_highway_2_Train_groundTruth.json",
+      "size_bytes": 18381874,
+      "sha256": "484037d8cf4ce7586c26d5ac0371bec8c690e5a54c11c2e0fea2f45b38a2aa17",
+      "duplicate_of": null
+    },
+    {
+      "path": "InTAS_highway_2_Validation_groundTruth.json",
+      "size_bytes": 6713056,
+      "sha256": "57fc03947f791eb8e60db8d078f0cfb03b632f3fd5d7e2dd8555318129fea383",
+      "duplicate_of": null
+    }
+  ]
+}
