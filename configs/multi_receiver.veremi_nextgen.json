@@ -1,0 +1,37 @@
+{
+  "config_version": "multi_receiver_range_v1",
+  "selection_split": "Validation",
+  "frozen_for_test": true,
+  "selection_method": "validation_grid_search_uncertainty_multiplier_1_fpr_le_0.015_maximize_f1",
+  "coordinate_uncertainty_assumption": "provided_receiver_pos_noise_euclidean",
+  "max_comm_range_m": 330.0,
+  "uncertainty_multiplier": 1.0,
+  "default_uncertainty_m": 0.0,
+  "min_receivers": 2,
+  "min_violation_count": 1,
+  "min_violation_ratio": 0.25,
+  "validation_metrics": {
+    "TP": 548,
+    "FP": 0,
+    "TN": 92763,
+    "FN": 14551,
+    "precision": 1.0,
+    "recall": 0.0362937943,
+    "F1": 0.0700453761,
+    "false_positive_rate": 0.0,
+    "constant_position_offset_TP": 384,
+    "constant_position_offset_malicious": 3247
+  },
+  "test_metrics": {
+    "TP": 963,
+    "FP": 0,
+    "TN": 227900,
+    "FN": 36691,
+    "precision": 1.0,
+    "recall": 0.0255749721,
+    "F1": 0.0498744076,
+    "false_positive_rate": 0.0,
+    "constant_position_offset_TP": 676,
+    "constant_position_offset_malicious": 8710
+  }
+}

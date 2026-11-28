@@ -18,9 +18,22 @@ from v2x.detectors import BaselineConfig, validate_baseline_record
 from v2x.evaluate import evaluate_predictions
 from v2x.preprocess import PreprocessingReport, _distance, enrich_trajectory, iter_sorted_for_trajectory, sort_for_trajectory
 from v2x.semantic_gateway import SemanticSecurityGateway
+from v2x.multi_receiver_detector import MultiReceiverConfig, evaluate_group, evaluate_records
 
 
 class DatasetPipelineTests(unittest.TestCase):
+    def test_multi_receiver_detector_aggregates_one_transmission(self):
+        records = [
+            {"scenario": "s", "sender_id": "sender", "message_id": "1", "x": 0.0, "y": 0.0, "receiver_x": 100.0, "receiver_y": 0.0, "receiver_pos_noise_x": 0.0, "receiver_pos_noise_y": 0.0},
+            {"scenario": "s", "sender_id": "sender", "message_id": "1", "x": 0.0, "y": 0.0, "receiver_x": 340.0, "receiver_y": 0.0, "receiver_pos_noise_x": 0.0, "receiver_pos_noise_y": 0.0},
+        ]
+        decision = evaluate_group(records, MultiReceiverConfig())
+        self.assertTrue(decision.detected)
+        self.assertEqual(decision.receiver_count, 2)
+        self.assertEqual(decision.violation_count, 1)
+        self.assertEqual(evaluate_records(records)[0], decision)
+        self.assertEqual(evaluate_records(records)[1], decision)
+
     def test_disk_backed_ordering_matches_trajectory_order(self):
         records = [
             {"split": "Test", "scenario": "s", "receiver_id": "r", "sender_id": "b", "pseudonym": "p", "timestamp": 2.0},
