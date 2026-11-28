@@ -94,6 +94,8 @@ class DatasetPipelineTests(unittest.TestCase):
         self.assertNotIn("attacker", rec)
         self.assertNotIn("ground_truth", rec)
         self.assertAlmostEqual(rec["timestamp"], 12600.440832645, places=6)
+        self.assertIsNone(rec["receiver_pos_noise_x"])
+        self.assertIsNone(rec["receiver_pos_noise_y"])
         stripped = strip_ground_truth({"x": 1, "attacker": 1, "ground_truth": "malicious"})
         self.assertEqual(stripped, {"x": 1})
 
@@ -189,6 +191,8 @@ class DatasetPipelineTests(unittest.TestCase):
                 break
         self.assertEqual(len(recs), 200)
         self.assertEqual(rep.unmatched_records, 0)
+        self.assertIsNotNone(recs[0]["receiver_pos_noise_x"])
+        self.assertIsNotNone(recs[0]["receiver_pos_noise_y"])
         ok, _ = validate_baseline_record(recs[0], BaselineConfig())
         self.assertTrue(ok)
 

@@ -342,12 +342,18 @@ def parse_veremi_record(
     gt_label = "malicious" if att_val in (1, "1", True) else "benign"
 
     rx_x = rx_y = None
+    rx_noise_x = rx_noise_y = None
     rcv_obj = raw.get("receiver")
     if isinstance(rcv_obj, dict) and "pos" in rcv_obj:
         try:
             rx_x, rx_y, _ = _parse_xyz(rcv_obj["pos"], "receiver.pos")
         except ValueError:
             rx_x = rx_y = None
+    if isinstance(rcv_obj, dict) and "pos_noise" in rcv_obj:
+        try:
+            rx_noise_x, rx_noise_y, _ = _parse_xyz(rcv_obj["pos_noise"], "receiver.pos_noise")
+        except ValueError:
+            rx_noise_x = rx_noise_y = None
 
     detector_record: dict[str, Any] = {
         "message_id": message_id,
@@ -365,6 +371,8 @@ def parse_veremi_record(
         "z": z,
         "receiver_x": rx_x,
         "receiver_y": rx_y,
+        "receiver_pos_noise_x": rx_noise_x,
+        "receiver_pos_noise_y": rx_noise_y,
         "speed": speed,
         "acceleration": acceleration,
         "heading": heading,

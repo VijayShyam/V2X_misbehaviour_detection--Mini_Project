@@ -17,6 +17,7 @@
   "heading_noise": "sender.hed_noise",
   "drivers_profile": "sender.driversProfile",
   "receiver_pos_xyz": "receiver.pos",
+  "receiver_pos_noise_xyz": "receiver.pos_noise",
   "receiver_speed": "receiver.spd",
   "receiver_acceleration": "receiver.acl",
   "receiver_heading": "receiver.hed",
