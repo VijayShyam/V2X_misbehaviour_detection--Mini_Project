@@ -103,13 +103,20 @@ def evaluate_records(
     """Return group decisions aligned with the input record order."""
     cfg = config or MultiReceiverConfig()
     materialized = list(records)
-    groups: dict[tuple[Any, Any, Any], list[int]] = defaultdict(list)
-    for index, record in enumerate(materialized):
-        groups[(record.get("scenario"), record.get("sender_id"), record.get("message_id"))].append(index)
+    grouped = evaluate_grouped_records(materialized, cfg)
+    return [
+        grouped[(record.get("scenario"), record.get("sender_id"), record.get("message_id"))]
+        for record in materialized
+    ]
 
-    decisions: list[MultiReceiverDecision | None] = [None] * len(materialized)
-    for indices in groups.values():
-        decision = evaluate_group((materialized[index] for index in indices), cfg)
-        for index in indices:
-            decisions[index] = decision
-    return [decision for decision in decisions if decision is not None]
+
+def evaluate_grouped_records(
+    records: Iterable[dict[str, Any]],
+    config: MultiReceiverConfig | None = None,
+) -> dict[tuple[Any, Any, Any], MultiReceiverDecision]:
+    """Return one decision per transmission without duplicating decisions per reception."""
+    cfg = config or MultiReceiverConfig()
+    groups: dict[tuple[Any, Any, Any], list[dict[str, Any]]] = defaultdict(list)
+    for record in records:
+        groups[(record.get("scenario"), record.get("sender_id"), record.get("message_id"))].append(record)
+    return {key: evaluate_group(group, cfg) for key, group in groups.items()}

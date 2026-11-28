@@ -18,7 +18,7 @@ from v2x.evaluate import evaluate_predictions
 from v2x.preprocess import PreprocessingReport, enrich_trajectory, iter_sorted_for_trajectory, write_processed_jsonl
 from v2x.reporting import write_grouped_bar_svg, write_histogram_svg, write_line_svg
 from v2x.semantic_gateway import SemanticSecurityGateway
-from v2x.multi_receiver_detector import MultiReceiverConfig, evaluate_records as evaluate_multi_receiver_records
+from v2x.multi_receiver_detector import MultiReceiverConfig, evaluate_grouped_records
 
 SCENARIOS = [
     "InTAS_highway_2",
@@ -84,7 +84,7 @@ def _run_detectors_on_records(
 
     multi_cfg = mrcfg or MultiReceiverConfig()
     multi_start = time.perf_counter_ns()
-    multi_decisions = evaluate_multi_receiver_records(records, multi_cfg)
+    multi_decisions = evaluate_grouped_records(records, multi_cfg)
     multi_elapsed_ms = (time.perf_counter_ns() - multi_start) / 1_000_000.0
     multi_per_record_ms = multi_elapsed_ms / len(records) if records else 0.0
     preds: dict[str, list[dict[str, Any]]] = {
@@ -128,15 +128,10 @@ def _run_detectors_on_records(
         base_det = not b_ok
         common = {
             "scenario": scenario,
-            "split": rec["split"],
-            "receiver_id": rec["receiver_id"],
-            "sender_id": rec["sender_id"],
-            "message_id": rec["message_id"],
             "tx_key": tx_key,
             "ground_truth": gt,
             "baseline_detected": base_det,
             "baseline_reason": b_reason,
-            "provenance": rec["provenance"],
         }
 
         preds["A_baseline"].append({
@@ -160,9 +155,12 @@ def _run_detectors_on_records(
             "reason": dec_c.reason,
             "latency_ms": lat_c,
         })
-        multi_decision = multi_decisions[len(preds["D_multi_receiver"])]
+        multi_decision = multi_decisions[(scenario, rec["sender_id"], rec["message_id"])]
         preds["D_multi_receiver"].append({
-            **common,
+            "scenario": scenario,
+            "tx_key": tx_key,
+            "ground_truth": gt,
+            "baseline_detected": base_det,
             "detected": multi_decision.detected,
             "decision": "REJECT" if multi_decision.detected else "ACCEPT",
             "reason": multi_decision.reason,
@@ -549,6 +547,7 @@ def main() -> None:
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--multi-receiver-config", type=Path, default=Path("configs/multi_receiver.veremi_nextgen.json"))
+    parser.add_argument("--work-dir", type=Path, default=None, help="Directory for disk-backed chronological sort databases")
     args = parser.parse_args()
 
     raw_root = Path(args.root)
@@ -560,63 +559,73 @@ def main() -> None:
     ingestion_report = IngestionReport()
     pre_report = PreprocessingReport()
 
-    split_records: dict[str, list[dict[str, Any]]] = {}
     composition_rows: list[dict[str, Any]] = []
     ground_truth: dict[tuple[str, str, str, str, str, str, int], str] = {}
+    test_recs: list[dict[str, Any]] = []
 
     for split in ("Train", "Validation", "Test"):
         gt_keys = load_ground_truth_keys(raw_root / GT_FILES[split])
-        all_recs: list[dict[str, Any]] = []
-        for scen in SCENARIOS:
-            zp = list((raw_root / scen / split).glob("*.zip"))[0]
-            scen_recs = list(iter_veremi_archive(
-                zp,
-                scenario=scen,
-                split=split,
-                report=ingestion_report,
-                gt_keys=gt_keys,
-                ground_truth_sink=ground_truth,
-            ))
-            mal_c = sum(
-                1
-                for r in scen_recs
-                if ground_truth[
-                    (
-                        split,
-                        scen,
-                        r["receiver_id"],
-                        r["sender_id"],
-                        r["message_id"],
-                        str(r["provenance"]["archive_member"]),
-                        int(r["provenance"]["record_index"]),
-                    )
-                ] == "malicious"
-            )
-            ben_c = len(scen_recs) - mal_c
-            composition_rows.append({
-                "split": split, "scenario": scen, "total_observations": len(scen_recs),
-                "benign": ben_c, "malicious": mal_c,
-            })
-            all_recs.extend(scen_recs)
+        # Keep labels only for Test.  Train/Validation labels are needed for
+        # composition counts but never for detector execution.
+        split_ground_truth = ground_truth if split == "Test" else {}
+
+        def iter_split_records():
+            for scen in SCENARIOS:
+                zp = list((raw_root / scen / split).glob("*.zip"))[0]
+                total = malicious = 0
+                for rec in iter_veremi_archive(
+                    zp,
+                    scenario=scen,
+                    split=split,
+                    report=ingestion_report,
+                    gt_keys=gt_keys,
+                    ground_truth_sink=split_ground_truth,
+                ):
+                    provenance = rec["provenance"]
+                    label = split_ground_truth[
+                        (
+                            split,
+                            scen,
+                            rec["receiver_id"],
+                            rec["sender_id"],
+                            rec["message_id"],
+                            str(provenance["archive_member"]),
+                            int(provenance["record_index"]),
+                        )
+                    ]
+                    total += 1
+                    malicious += label == "malicious"
+                    yield rec
+                composition_rows.append({
+                    "split": split,
+                    "scenario": scen,
+                    "total_observations": total,
+                    "benign": total - malicious,
+                    "malicious": malicious,
+                })
 
         sorted_recs = iter_sorted_for_trajectory(
-            all_recs,
+            iter_split_records(),
             identity_fields=("split", "scenario", "receiver_id", "sender_id", "pseudonym"),
+            work_dir=args.work_dir,
         )
-        enriched = list(enrich_trajectory(
+        enriched = enrich_trajectory(
             sorted_recs,
             coordinate_system="cartesian_utm_meters",
             identity_fields=("split", "scenario", "receiver_id", "sender_id", "pseudonym"),
             report=pre_report,
-        ))
-        split_records[split] = enriched
-        write_processed_jsonl(enriched, args.processed_dir / f"{split.lower()}_preprocessed.jsonl")
+        )
+        output_path = args.processed_dir / f"{split.lower()}_preprocessed.jsonl"
+        if split == "Test":
+            test_recs = list(enriched)
+            write_processed_jsonl(test_recs, output_path)
+        else:
+            write_processed_jsonl(enriched, output_path)
 
     args.processed_dir.mkdir(parents=True, exist_ok=True)
     (args.processed_dir / "preprocessing_report.json").write_text(json.dumps(pre_report.as_dict(), indent=2), encoding="utf-8")
 
     # Evaluate frozen config on Test split
-    test_recs = split_records["Test"]
     preds = _run_detectors_on_records(
         test_recs, bcfg=bcfg, ccfg=ccfg, ground_truth=ground_truth, mrcfg=mrcfg
     )
