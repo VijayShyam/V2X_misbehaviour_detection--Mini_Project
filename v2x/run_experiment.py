@@ -18,6 +18,7 @@ from v2x.evaluate import evaluate_predictions
 from v2x.preprocess import PreprocessingReport, enrich_trajectory, iter_sorted_for_trajectory, write_processed_jsonl
 from v2x.reporting import write_grouped_bar_svg, write_histogram_svg, write_line_svg
 from v2x.semantic_gateway import SemanticSecurityGateway
+from v2x.multi_receiver_detector import MultiReceiverConfig, evaluate_records as evaluate_multi_receiver_records
 
 SCENARIOS = [
     "InTAS_highway_2",
@@ -56,18 +57,42 @@ def _load_thresholds(path: Path) -> tuple[BaselineConfig, ContextualConfig, dict
     return bcfg, ccfg, raw
 
 
+def _load_multi_receiver_config(path: Path) -> MultiReceiverConfig:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return MultiReceiverConfig(
+        max_comm_range_m=raw["max_comm_range_m"],
+        uncertainty_multiplier=raw["uncertainty_multiplier"],
+        default_uncertainty_m=raw.get("default_uncertainty_m", 0.0),
+        min_receivers=raw["min_receivers"],
+        min_violation_count=raw["min_violation_count"],
+        min_violation_ratio=raw["min_violation_ratio"],
+        coordinate_uncertainty_assumption=raw["coordinate_uncertainty_assumption"],
+    )
+
+
 def _run_detectors_on_records(
     records: list[dict[str, Any]],
     *,
     bcfg: BaselineConfig,
     ccfg: ContextualConfig,
     ground_truth: dict[tuple[str, str, str, str, str, str, int], str],
+    mrcfg: MultiReceiverConfig | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     """Run detectors on label-free records and attach labels post-decision."""
     gw_only = SemanticSecurityGateway(ccfg)
     gw_comb = SemanticSecurityGateway(ccfg)
 
-    preds: dict[str, list[dict[str, Any]]] = {"A_baseline": [], "B_contextual": [], "C_combined": []}
+    multi_cfg = mrcfg or MultiReceiverConfig()
+    multi_start = time.perf_counter_ns()
+    multi_decisions = evaluate_multi_receiver_records(records, multi_cfg)
+    multi_elapsed_ms = (time.perf_counter_ns() - multi_start) / 1_000_000.0
+    multi_per_record_ms = multi_elapsed_ms / len(records) if records else 0.0
+    preds: dict[str, list[dict[str, Any]]] = {
+        "A_baseline": [],
+        "B_contextual": [],
+        "C_combined": [],
+        "D_multi_receiver": [],
+    }
 
     for rec in records:
         det_input = rec
@@ -134,6 +159,14 @@ def _run_detectors_on_records(
             "decision": dec_c.decision,
             "reason": dec_c.reason,
             "latency_ms": lat_c,
+        })
+        multi_decision = multi_decisions[len(preds["D_multi_receiver"])]
+        preds["D_multi_receiver"].append({
+            **common,
+            "detected": multi_decision.detected,
+            "decision": "REJECT" if multi_decision.detected else "ACCEPT",
+            "reason": multi_decision.reason,
+            "latency_ms": multi_per_record_ms,
         })
     return preds
 
@@ -515,6 +548,7 @@ def main() -> None:
     parser.add_argument("--thresholds", type=Path, default=Path("configs/thresholds.veremi_nextgen.json"))
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
+    parser.add_argument("--multi-receiver-config", type=Path, default=Path("configs/multi_receiver.veremi_nextgen.json"))
     args = parser.parse_args()
 
     raw_root = Path(args.root)
@@ -522,6 +556,7 @@ def main() -> None:
         parser.error(f"dataset root does not exist: {raw_root}")
 
     bcfg, ccfg, thresh_cfg = _load_thresholds(args.thresholds)
+    mrcfg = _load_multi_receiver_config(args.multi_receiver_config)
     ingestion_report = IngestionReport()
     pre_report = PreprocessingReport()
 
@@ -583,7 +618,7 @@ def main() -> None:
     # Evaluate frozen config on Test split
     test_recs = split_records["Test"]
     preds = _run_detectors_on_records(
-        test_recs, bcfg=bcfg, ccfg=ccfg, ground_truth=ground_truth
+        test_recs, bcfg=bcfg, ccfg=ccfg, ground_truth=ground_truth, mrcfg=mrcfg
     )
 
     overall = {cfg_name: evaluate_predictions(p_list) for cfg_name, p_list in preds.items()}
