@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # V2X Semantic Security Gateway (VeReMi NextGen Integration)
 
 Deterministic baseline plausibility validation paired with contextual trajectory consistency validation (Semantic Security Gateway) evaluated on the **VeReMi NextGen** (`InTAS_highway_2`) benchmark.
@@ -47,3 +48,6 @@ PYTHONPATH=. python -m v2x.evaluate
 | C. Baseline + Gateway | 0.9571 | 0.7261 | 0.8257 | 0.0054 | 0.9946 |
 
 See [RESULTS_SUMMARY.md](./RESULTS_SUMMARY.md), [results/FINAL_EXPERIMENT_REPORT.md](./results/FINAL_EXPERIMENT_REPORT.md), and [LIMITATIONS.md](./LIMITATIONS.md).
+=======
+# V2X_misbehaviour_detection--Mini_Project
+>>>>>>> 0444a07e2136e8c9a3950801724ea714e07743ab
