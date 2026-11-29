@@ -1,6 +1,6 @@
 # Project Audit
 
-Audit date: 2026-11-28. The local project was inspected before changes. No Git metadata is present, so the original tree was backed up at `/home/vijayshyam/v2x-mini-backup-20261128` before edits.
+Audit date: 2026-11-28. The local project was inspected before changes. The original tree was backed up before edits.
 
 ## Inventory and implementation status
 
