@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#111827">Speed Error |reported - derived| (m/s): Benign vs constantSpeedOffset</text>
+<line x1="70" y1="335.0" x2="730" y2="335.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="339.0" text-anchor="end" font-family="Arial" font-size="11" fill="#4b5563">0.00</text>
+<line x1="70" y1="279.0" x2="730" y2="279.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="283.0" text-anchor="end" font-family="Arial" font-size="11" fill="#4b5563">1641.60</text>
+<line x1="70" y1="223.0" x2="730" y2="223.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="227.0" text-anchor="end" font-family="Arial" font-size="11" fill="#4b5563">3283.20</text>
+<line x1="70" y1="167.0" x2="730" y2="167.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="171.0" text-anchor="end" font-family="Arial" font-size="11" fill="#4b5563">4924.80</text>
+<line x1="70" y1="111.0" x2="730" y2="111.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="115.0" text-anchor="end" font-family="Arial" font-size="11" fill="#4b5563">6566.40</text>
+<line x1="70" y1="55.0" x2="730" y2="55.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="59.0" text-anchor="end" font-family="Arial" font-size="11" fill="#4b5563">8208.00</text>
+<line x1="70" y1="55" x2="70" y2="335" stroke="#374151" stroke-width="1.5"/>
+<line x1="70" y1="335" x2="730" y2="335" stroke="#374151" stroke-width="1.5"/>
+<rect x="102.0" y="55.0" width="32.0" height="280.0" fill="#2563eb"/>
+<text x="118.0" y="51.0" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">8208.000</text>
+<rect x="136.0" y="334.9" width="32.0" height="0.1" fill="#16a34a"/>
+<text x="152.0" y="330.9" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">2.000</text>
+<text x="136.0" y="353" text-anchor="middle" font-family="Arial" font-size="11" fill="#111827">0-0.5</text>
+<rect x="234.0" y="331.7" width="32.0" height="3.3" fill="#2563eb"/>
+<text x="250.0" y="327.7" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">98.000</text>
+<rect x="268.0" y="317.0" width="32.0" height="18.0" fill="#16a34a"/>
+<text x="284.0" y="313.0" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">528.000</text>
+<text x="268.0" y="353" text-anchor="middle" font-family="Arial" font-size="11" fill="#111827">0.5-1.5</text>
+<rect x="366.0" y="334.2" width="32.0" height="0.8" fill="#2563eb"/>
+<text x="382.0" y="330.2" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">23.000</text>
+<rect x="400.0" y="238.2" width="32.0" height="96.8" fill="#16a34a"/>
+<text x="416.0" y="234.2" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">2838.000</text>
+<text x="400.0" y="353" text-anchor="middle" font-family="Arial" font-size="11" fill="#111827">1.5-3.0</text>
+<rect x="498.0" y="334.8" width="32.0" height="0.2" fill="#2563eb"/>
+<text x="514.0" y="330.8" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">5.000</text>
+<rect x="532.0" y="213.9" width="32.0" height="121.1" fill="#16a34a"/>
+<text x="548.0" y="209.9" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">3551.000</text>
+<text x="532.0" y="353" text-anchor="middle" font-family="Arial" font-size="11" fill="#111827">3.0-6.0</text>
+<rect x="630.0" y="334.7" width="32.0" height="0.3" fill="#2563eb"/>
+<text x="646.0" y="330.7" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">8.000</text>
+<rect x="664.0" y="286.8" width="32.0" height="48.2" fill="#16a34a"/>
+<text x="680.0" y="282.8" text-anchor="middle" font-family="Arial" font-size="9" fill="#1f2937">1412.000</text>
+<text x="664.0" y="353" text-anchor="middle" font-family="Arial" font-size="11" fill="#111827">&gt;6.0</text>
+<rect x="70" y="386" width="12" height="12" fill="#2563eb"/>
+<text x="86" y="396" font-family="Arial" font-size="11" fill="#111827">Benign</text>
+<rect x="146" y="386" width="12" height="12" fill="#16a34a"/>
+<text x="162" y="396" font-family="Arial" font-size="11" fill="#111827">constantSpeedOffset</text>
+</svg>
